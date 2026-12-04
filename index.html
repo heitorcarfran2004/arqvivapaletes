@@ -18,7 +18,7 @@
        2. CHECKOUTS   -> window.CHECKOUT_URL (básico) e window.CHECKOUT_COMPLETO
        3. PIXEL META  -> window.PIXEL_META_ID ("Projetos Palete")
        4. UTMIFY      -> window.UTMIFY_ID (enquanto tiver TROCAR, o pixel da UTMify não carrega)
-       5. SAÍDA       -> window.LINK_SAIDA (back redirect, oferta de R$ 9,90; vazio = desligado)
+       5. SAÍDA       -> window.LINK_SAIDA (back redirect da UTMify -> página promo.html, oferta de R$ 9,90; vazio = desligado)
        6. FAIXA       -> o texto de urgência do topo (procure "faixa-topo")
      ============================================================ -->
 <script>
@@ -28,7 +28,7 @@
   window.CHECKOUT_COMPLETO = 'https://pay.wiapy.com/mhf6vXw22V';
   window.PIXEL_META_ID = '1831761194708913';
   window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
-  window.LINK_SAIDA = 'https://pay.wiapy.com/2vUT-ubOFZb';
+  window.LINK_SAIDA = 'https://arqvivapaletes.vercel.app/promo';
 </script>
 
 <!-- Pixel da Meta -->
@@ -71,20 +71,34 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/poppins-400-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="img/paginas/P001-1.webp">
 
-<!-- back redirect + botões de compra -->
+<!-- back redirect (script padrão da UTMify): quem tenta sair vai para a PÁGINA de back (promo.html), não direto pro checkout -->
 <script>
+  // ALTERE O LINK PARA A PÁGINA QUE QUISER MOSTRAR QUANDO O USUÁRIO TENTAR SAIR
+  const link = window.LINK_SAIDA;
+
+  // Guarda que NÃO vem no script padrão: sem ela, sair rumo ao checkout dispara o popstate.
   window.__indoParaCheckout = false;
-  (function () {
-    if (!window.LINK_SAIDA) return;
-    var url = window.LINK_SAIDA.trim() + (window.LINK_SAIDA.indexOf('?') > 0 ? '&' : '?') + document.location.search.replace('?', '');
+
+  function setBackRedirect(url) {
+    let urlBackRedirect = url;
+    urlBackRedirect = urlBackRedirect =
+      urlBackRedirect.trim() +
+      (urlBackRedirect.indexOf('?') > 0 ? '&' : '?') +
+      document.location.search.replace('?', '').toString();
+
     history.pushState({}, '', location.href);
     history.pushState({}, '', location.href);
     history.pushState({}, '', location.href);
-    window.addEventListener('popstate', function () {
+
+    window.addEventListener('popstate', () => {
       if (window.__indoParaCheckout) return;
-      setTimeout(function () { location.href = url; }, 1);
+      setTimeout(() => {
+        location.href = urlBackRedirect;
+      }, 1);
     });
-  })();
+  }
+
+  if (link) setBackRedirect(link);
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO; });
