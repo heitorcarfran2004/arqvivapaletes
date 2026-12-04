@@ -202,7 +202,7 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .hero h1{font-size:clamp(31px,8.6vw,54px);margin:0 0 14px}
 .hero .sub{font-size:16.5px;color:#454B55;max-width:600px;margin:0 auto}
 .folhas{position:relative;max-width:500px;margin:26px auto 30px;aspect-ratio:1/0.98}
-.folha{position:absolute;width:60%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:var(--sombra-forte);border:4px solid #fff;cursor:zoom-in}
+.folha{position:absolute;width:60%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:var(--sombra-forte);border:4px solid #fff}
 .folha.f2{right:2%;top:0;transform:rotate(4deg)}
 .folha.f1{left:2%;bottom:0;transform:rotate(-3deg)}
 .selo-folha{position:absolute;z-index:3;right:0;bottom:-6px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;
@@ -239,6 +239,7 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .mv span{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--verde-esc);background:var(--verde-cl);border-radius:999px;padding:2px 9px}
 .mv.extra{display:none}
 .galeria.aberta .mv.extra{display:block}
+.e-mais{text-align:center;font-size:19px;color:var(--grafite);margin-top:20px}
 .btn-mais{display:block;margin:20px auto 0;background:#fff;border:2px solid var(--grafite);color:var(--grafite);font:700 15px var(--fonte);padding:12px 22px;border-radius:999px;cursor:pointer}
 .lista100{max-width:760px;margin:22px auto 0;background:#fff;border-radius:18px;box-shadow:var(--sombra)}
 .lista100 summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:700;font-size:15.5px;color:var(--grafite);display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -285,7 +286,7 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .receber .caixa{background:#fff;border-radius:28px;padding:26px 20px 24px;box-shadow:var(--sombra);max-width:680px;margin:26px auto 0}
 .receber .checks b{color:var(--grafite)}
 .duas-pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.ver-pg{position:relative;display:block;background:var(--creme);border-radius:12px;overflow:hidden;text-align:left;box-shadow:0 0 0 2px var(--linha);cursor:zoom-in;text-decoration:none}
+.ver-pg{position:relative;display:block;background:var(--creme);border-radius:12px;overflow:hidden;text-align:left;box-shadow:0 0 0 2px var(--linha);text-decoration:none}
 .ver-pg img{width:100%;height:auto}
 .ver-pg .leg{display:block;padding:9px 10px 4px;font-weight:700;font-size:12.5px;color:var(--grafite);line-height:1.25}
 .ver-pg .toque{display:flex;align-items:center;gap:6px;margin:4px 8px 10px;font-weight:700;font-size:11.5px;color:#fff;background:var(--verde);
@@ -451,8 +452,8 @@ footer a{color:#B9BEC6}
       <p class="sub">Cada projeto em 2 páginas: a ficha com quantos paletes usar, a medida de cada peça e o custo, e o passo a passo com foto de cada etapa, do corte ao acabamento.</p>
     </div>
     <div class="folhas" aria-label="As 2 páginas do projeto 01">
-      <div class="folha f2" data-zoom="img/grande/P001-2.webp" data-legenda="Projeto 01 · Página 2, passo a passo"><img src="img/paginas/P001-2.webp" width="640" height="904" alt="Página 2 do projeto 01, o passo a passo com foto" fetchpriority="high"></div>
-      <div class="folha f1" data-zoom="img/grande/P001-1.webp" data-legenda="Projeto 01 · Página 1, ficha técnica"><img src="img/paginas/P001-1.webp" width="640" height="904" alt="Página 1 do projeto 01, a ficha técnica da cama de casal" fetchpriority="high"></div>
+      <div class="folha f2"><img src="img/paginas/P001-2.webp" width="640" height="904" alt="Página 2 do projeto 01, o passo a passo com foto" fetchpriority="high"></div>
+      <div class="folha f1"><img src="img/paginas/P001-1.webp" width="640" height="904" alt="Página 1 do projeto 01, a ficha técnica da cama de casal" fetchpriority="high"></div>
       <div class="selo-folha"><div><b>100</b>projetos</div></div>
     </div>
     <div class="acao">
@@ -508,11 +509,7 @@ footer a{color:#B9BEC6}
       <p class="lead">Alguns dos móveis que vêm no material, cada um com quantos paletes usar.</p>
     </div>
     <div class="galeria" id="galeria"></div>
-    <button class="btn-mais" id="ver-mais" type="button">Ver mais móveis</button>
-    <details class="lista100">
-      <summary>Ver a lista dos 100 projetos</summary>
-      <div class="grupos" id="grupos"></div>
-    </details>
+    <p class="e-mais"><b>e muito mais...</b></p>
     <p class="ilustr">Fotos dos próprios projetos do material.</p>
   </div>
 </section>
@@ -601,16 +598,14 @@ footer a{color:#B9BEC6}
         <li><span><b>PDF</b> pra abrir no celular, no computador ou imprimir</span></li>
       </ul>
       <div class="duas-pg">
-        <a class="ver-pg" href="img/grande/P015-1.webp" data-zoom="img/grande/P015-1.webp" data-legenda="Projeto 15 · Página 1, ficha técnica">
+        <div class="ver-pg">
           <img src="img/paginas/P015-1.webp" width="640" height="904" alt="Página 1 do projeto 15, ficha técnica do sofá de 3 lugares" loading="lazy">
           <span class="leg">Página 1 · Ficha técnica</span>
-          <span class="toque"><svg class="ico"><use href="#i-lupa"/></svg>Toque para ampliar</span>
-        </a>
-        <a class="ver-pg" href="img/grande/P015-2.webp" data-zoom="img/grande/P015-2.webp" data-legenda="Projeto 15 · Página 2, passo a passo">
+        </div>
+        <div class="ver-pg">
           <img src="img/paginas/P015-2.webp" width="640" height="904" alt="Página 2 do projeto 15, passo a passo do sofá de 3 lugares" loading="lazy">
           <span class="leg">Página 2 · Passo a passo</span>
-          <span class="toque"><svg class="ico"><use href="#i-lupa"/></svg>Toque para ampliar</span>
-        </a>
+        </div>
       </div>
       <div class="chips"><span>PDF pra celular e computador</span><span>Pode imprimir</span><span>Envio imediato</span></div>
     </div>
@@ -775,10 +770,6 @@ footer a{color:#B9BEC6}
   <div><a href="privacidade.html">Política de privacidade</a> · © 2026. Todos os direitos reservados.</div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada">
-  <div class="lb-topo"><span id="lb-leg"></span><button class="lb-fechar" id="lb-fechar" type="button">Fechar ✕</button></div>
-  <div class="lb-area" id="lb-area"><img id="lb-img" alt=""></div>
-</div>
 
 <script>
   // ============ CARROSSÉIS DA PRÉVIA: andam sozinhos e dá pra arrastar ============
@@ -847,41 +838,8 @@ footer a{color:#B9BEC6}
     g.innerHTML = MOVEIS.map(function (m, i) {
       return '<div class="mv' + (i >= 8 ? ' extra' : '') + '"><img src="img/fotos/P' + m[0] + '.webp" width="520" height="332" alt="' + m[1] + ' de palete" loading="lazy"><div><b>' + m[1] + '</b><span>' + m[2] + '</span></div></div>';
     }).join('');
-    var b = document.getElementById('ver-mais');
-    b.addEventListener('click', function () {
-      var aberta = g.classList.toggle('aberta');
-      b.textContent = aberta ? 'Ver menos' : 'Ver mais móveis';
-      if (!aberta) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
   })();
 
-  // ============ LISTA DOS 100 (catálogo, entregaveis/moveis-pallet/catalogo) ============
-  var LISTA = ["Cama de casal baixa com cabeceira","Cama de casal alta em 2 camadas","Cama de solteiro simples","Cama de solteiro com gavetas","Cama de casal com nichos laterais","Cama queen com cabeceira larga","Cama montessoriana casinha","Cama de casal com rodinhas","Bicama de solteiro de palete","Cama de casal com cabeceira de LED","Solteiro com cabeceira-estante","Cama de casal com baú","Cama de viúva de palete","Cama de hóspedes desmontável","Sofá de 3 lugares com encosto","Sofá de 2 lugares com braços","Sofá em L com chaise para sala","Sofá de varanda com almofadas","Futon de palete (sofá baixo)","Sofá com rodinhas","Sofá com baú no assento","Sofá de canto em L para quintal","Sofá-cama de palete","Namoradeira para varanda","Sofá com braço-mesinha","Sofá compacto para kitnet","Espreguiçadeira de jardim","Sofá e mesa para área gourmet","Mesa de centro com rodinhas","Mesa de centro com tampo de vidro","Mesa de jantar para 4 lugares","Mesa de jantar para 6 lugares","Mesa lateral de canto","Escrivaninha de estudo","Mesa dobrável de parede","Mesa de centro com nicho","Mesa de piquenique com bancos","Mesa alta bistrô para varanda","Mesa de home office com prateleira","Mesa infantil com 2 banquinhos","Poltrona de varanda","Cadeira de jardim com braço","Poltrona com encosto inclinado","Cadeira de praia de madeira","Puff de palete com almofada","Banqueta alta de bar","Cadeira de jantar","Poltrona infantil","Espreguiçadeira de piscina","Balanço de varanda","Horta vertical de parede","Floreira de chão","Horta suspensa para varanda","Jardim vertical de temperos","Canteiro elevado (horta em caixa)","Suporte de vasos em escada","Composteira de palete","Cerca divisória de jardim","Treliça com floreira","Deck modular de jardim","Banco de jardim com encosto","Banco simples sem encosto","Banco de entrada com sapateira","Banco com baú","Banco de canto em L para varanda","Banco duplo com mesinha","Banco estreito para varanda","Banco de pé de cama","Painel de TV para 55 polegadas","Rack baixo para TV","Painel de TV com prateleiras","Rack com nichos","Painel ripado com LED","Home theater: painel e rack","Rack de canto","Sapateira de 3 andares","Estante de livros","Arara de roupas","Cômoda com 3 gavetas","Criado-mudo com gaveta","Prateleira de parede com nichos","Armário aberto de cozinha","Guarda-roupa aberto","Organizador de lavanderia","Estante de banheiro","Bar balcão de área gourmet","Barzinho de canto","Adega de parede","Balcão americano","Carrinho bar com rodinhas","Prateleira de copos e garrafas","Bar de varanda com banquetas","Cabeceira de casal simples","Cabeceira com nichos","Cabeceira com luminárias","Cabeceira de solteiro","Cabeceira ripada até o teto","Caminha de cachorro","Caminha de gato com nicho","Casinha de cachorro"];
-  var GRUPOS = [['Camas', 1, 14], ['Sofás', 15, 28], ['Mesas', 29, 40], ['Poltronas, cadeiras e balanço', 41, 50], ['Horta e jardim', 51, 60],
-    ['Bancos', 61, 68], ['Painel de TV e rack', 69, 75], ['Armários e organização', 76, 85], ['Bar e cozinha', 86, 92], ['Cabeceiras', 93, 97], ['Pet', 98, 100]];
-  (function () {
-    document.getElementById('grupos').innerHTML = GRUPOS.map(function (g) {
-      var itens = '';
-      for (var n = g[1]; n <= g[2]; n++) itens += '<li><span>' + String(n).padStart(2, '0') + '</span>' + LISTA[n - 1] + '</li>';
-      return '<div><h4>' + g[0] + '</h4><ol>' + itens + '</ol></div>';
-    }).join('');
-  })();
-
-  // ============ LIGHTBOX (ver a página inteira e dar zoom arrastando) ============
-  (function () {
-    var lb = document.getElementById('lb'), img = document.getElementById('lb-img'), leg = document.getElementById('lb-leg');
-    function fechar() { lb.classList.remove('on'); document.body.style.overflow = ''; img.removeAttribute('src'); }
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-zoom]'); if (!b) return;
-      e.preventDefault();
-      img.src = b.getAttribute('data-zoom'); img.alt = b.getAttribute('data-legenda') || '';
-      leg.textContent = (b.getAttribute('data-legenda') || '') + ' · arraste para ver tudo';
-      lb.classList.add('on'); document.body.style.overflow = 'hidden';
-      document.getElementById('lb-area').scrollTo(0, 0);
-    });
-    document.getElementById('lb-fechar').addEventListener('click', fechar);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
-  })();
 </script>
 </body>
 </html>
