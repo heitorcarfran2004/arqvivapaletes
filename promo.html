@@ -43,6 +43,10 @@ img{max-width:100%;height:auto;display:block}
 .pisca{display:inline-block;animation:pisca 1s infinite}
 @keyframes pisca{50%{opacity:.25}}
 .wrap{max-width:520px;margin:0 auto;padding:26px 16px 34px}
+.hero{background:var(--verde-esc);padding:26px 16px 70px;text-align:center}
+.hero h1{font-size:34px;line-height:1.1;font-weight:800;color:#fff}.hero h1 span{color:#FFC879}
+.hero p{margin:12px auto 0;max-width:480px;color:#E3F1E7;font-size:15.5px}
+.wrap{margin-top:-56px !important;padding-top:0 !important}
 .topo{text-align:center}
 .topo h1{font-size:32px;line-height:1.1;font-weight:800;color:var(--grafite)}
 .topo h1 span{display:block;color:var(--terra)}
@@ -72,6 +76,13 @@ img{max-width:100%;height:auto;display:block}
 .bonus{list-style:none;text-align:left;display:grid;gap:8px;font-size:14.5px}
 .bonus li{background:var(--creme);border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px}
 .bonus li s{color:var(--terra);white-space:nowrap}
+.bgrade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bgrade figure{margin:0}.bgrade img{width:100%;border-radius:4px 7px 7px 4px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.bgrade figcaption{font-size:11.5px;line-height:1.3;color:var(--cinza);margin-top:6px}
+.vitrine{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:26px -16px 0;padding:6px 16px}
+.vitrine::-webkit-scrollbar{display:none}
+.vitrine figure{flex:0 0 170px;margin:0}.vitrine img{border-radius:6px;box-shadow:0 8px 18px rgba(31,36,48,.16)}
+.leg-vit{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px}
 .btn{display:block;margin-top:22px;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:18px 14px;border-radius:16px;box-shadow:0 10px 24px rgba(46,125,79,.35);animation:pulsa 1.6s infinite}
 @keyframes pulsa{50%{transform:scale(1.035)}}
 .selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--cinza)}
@@ -87,27 +98,17 @@ footer{text-align:center;font-size:12px;color:#8A8F96;padding:0 16px 30px}
 
 <div class="alerta"><span class="pisca">⚠️</span> Não feche esta página ou você perde o desconto</div>
 
+<div class="hero">
+  <h1>Espera! <span>Não vá embora ainda</span></h1>
+  <p>Antes de sair, liberamos o material completo <b>por menos</b>. Esse valor não aparece em nenhum outro lugar do site e some quando você fechar esta página.</p>
+</div>
+
 <div class="wrap">
-  <div class="topo">
-    <h1>Espera! <span>Não vá embora ainda</span></h1>
-    <p>Antes de sair, liberamos uma condição única do <b>plano completo</b>. Ela não aparece em nenhum outro lugar do site e some quando você fechar esta página.</p>
-  </div>
 
   <div class="card">
     <span class="selo">Oferta exclusiva de saída</span>
     <h2>100 Projetos de Móveis de Palete<br>+ os 4 bônus</h2>
 
-    <div class="mock">
-      <img class="pg p1" src="img/paginas/P015-1.webp" width="640" height="904" alt="">
-      <img class="pg p2" src="img/paginas/P087-1.webp" width="640" height="904" alt="">
-      <img class="pg p3" src="img/paginas/P001-1.webp" width="640" height="904" alt="Páginas do material">
-    </div>
-    <div class="capas" aria-hidden="true">
-      <img src="img/bonus/capa01.webp" width="240" height="350" alt="">
-      <img src="img/bonus/capa02.webp" width="240" height="350" alt="">
-      <img src="img/bonus/capa03.webp" width="240" height="350" alt="">
-      <img src="img/bonus/capa04.webp" width="240" height="350" alt="">
-    </div>
 
     <div class="de"><s>R$ 27,90</s><span class="economize">Economize R$ 18</span></div>
     <div class="preco"><small>R$</small>9,90</div>
@@ -124,14 +125,14 @@ footer{text-align:center;font-size:12px;color:#8A8F96;padding:0 16px 30px}
     </ul>
 
     <div class="tit-bonus">🎁 Os 4 bônus continuam inclusos</div>
-    <ul class="bonus">
-      <li><span>Desmontar Palete sem Rachar</span><s>R$ 19,90</s></li>
-      <li><span>Estofado e Almofada sob Medida</span><s>R$ 19,90</s></li>
-      <li><span>Cupim, Mofo e Chuva</span><s>R$ 19,90</s></li>
-      <li><span>Onde Achar Palete e Quanto Pagar</span><s>R$ 19,90</s></li>
-    </ul>
+    <div class="bgrade">
+      <figure><img src="img/bonus/capa01.webp" width="240" height="350" alt="Capa do bônus Desmontar Palete sem Rachar"><figcaption>Desmontar palete sem rachar</figcaption></figure>
+      <figure><img src="img/bonus/capa02.webp" width="240" height="350" alt="Capa do bônus Estofado e Almofada sob Medida"><figcaption>Estofado e almofada sob medida</figcaption></figure>
+      <figure><img src="img/bonus/capa03.webp" width="240" height="350" alt="Capa do bônus Cupim, Mofo e Chuva"><figcaption>Cupim, mofo e chuva</figcaption></figure>
+      <figure><img src="img/bonus/capa04.webp" width="240" height="350" alt="Capa do bônus Onde Achar Palete e Quanto Pagar"><figcaption>Onde achar palete e quanto pagar</figcaption></figure>
+    </div>
 
-    <a href="https://pay.wiapy.com/2vUT-ubOFZb" class="btn ir-checkout">QUERO APROVEITAR AGORA</a>
+    <a href="https://pay.wiapy.com/2vUT-ubOFZb" class="btn ir-checkout">QUERO TUDO POR R$ 9,90</a>
     <div class="selos"><span>🔒 Compra segura</span><span>⚡ Entrega imediata</span><span>🛡️ Risco zero</span></div>
   </div>
 
@@ -142,6 +143,25 @@ footer{text-align:center;font-size:12px;color:#8A8F96;padding:0 16px 30px}
       <p>Abra o material e faça um projeto. Se em 7 dias achar que não era pra você, o valor volta inteiro. Sem perguntas.</p>
     </div>
   </div>
+  <div class="vitrine" id="vitrine">
+    <figure><img src="img/paginas/P001-1.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P001-2.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P015-1.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P015-2.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P087-1.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P087-2.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P051-1.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/P051-2.webp" width="640" height="904" alt="Página real do material" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P001-1.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P001-2.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P015-1.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P015-2.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P087-1.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P087-2.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P051-1.webp" width="640" height="904" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/P051-2.webp" width="640" height="904" alt="" loading="lazy"></figure>
+  </div>
+  <p class="leg-vit">Páginas reais do material: a ficha técnica e o passo a passo de cada móvel</p>
 </div>
 
 <footer>Material digital de uso pessoal. A reprodução ou revenda dos arquivos não é autorizada.</footer>
@@ -155,6 +175,15 @@ footer{text-align:center;font-size:12px;color:#8A8F96;padding:0 16px 30px}
       q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
       a.href = u.toString();
     });
+  })();
+  // vitrine deslizando sozinha (mesma mecânica das outras páginas de back)
+  (function () {
+    var t = document.getElementById('vitrine'), arr = false, ac = 0;
+    if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function q() { if (!arr) { ac += 0.4; if (ac >= 1) { var p = Math.floor(ac); ac -= p; t.scrollLeft += p; } if (t.scrollLeft >= t.scrollWidth / 2) t.scrollLeft -= t.scrollWidth / 2; } requestAnimationFrame(q); }
+    ['pointerdown', 'touchstart'].forEach(function (e) { t.addEventListener(e, function () { arr = true; }, { passive: true }); });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'mouseleave'].forEach(function (e) { t.addEventListener(e, function () { arr = false; }, { passive: true }); });
+    requestAnimationFrame(q);
   })();
   // contagem de 10 min (trava em 00:00, a oferta não some)
   (function () {
